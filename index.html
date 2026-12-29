@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="content.json" as="fetch" crossorigin>
 <link rel="preload" href="assets/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Look: a dark room, large serif headings and fine gold lines, in the navy and gold of Kushal's business card.
@@ -247,57 +248,6 @@ form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1
 </style>
 </head>
 <body>
-<script>
-/* =====================================================================
-   EDIT YOUR DETAILS HERE
-   - Change the text between the "quotes". Keep the commas and brackets.
-   - Leave something as "" to hide it.
-   - Save the file and refresh the page to see your changes.
-   ===================================================================== */
-const SITE = {
-  email: "kandelkushal024@gmail.com",
-  phone: "",        // e.g. "07123 456789" adds a phone link in the contact section
-  linkedin: "",     // e.g. "https://www.linkedin.com/in/your-name"
-  github: "https://github.com/rubinkandel-design",
-
-  // Client work, in the order shown. The same logos float at the top of the page.
-  // about = who they are, did = what you made for them ("" hides it), link = their website
-  clients: [
-    {name:"S&F Construction", logo:"sf-construction", about:"Construction company in Scotland.", did:"", link:""},
-    {name:"Ramailo Yatra", logo:"ramailo-yatra", about:"Vehicle rental across Nepal.", did:"", link:"https://ramailoyatra.com"},
-    {name:"Banzai Educational Consultancy", logo:"banzai", about:"Helps students in Nepal study in Japan.", did:"", link:"https://www.banzaiedu.com.np"},
-    {name:"Nepal Japan Bridge", logo:"nepal-japan-bridge", about:"Support for Nepalis living in Japan.", did:"", link:"https://nepaljapanbridge.com"},
-    {name:"Ganbatte Academy", logo:"ganbatte", colour:"#c9362f", about:"Exam preparation for the Japanese Language Proficiency Test.", did:"Founder and technical lead", link:"#ganbatte", linkText:"See the product"},
-    {name:"Saraswoti Foods", logo:"saraswoti-foods", about:"Restaurant.", did:"Kitchen Ops app, in development", link:"#kitchen-ops", linkText:"See the app"},
-    {name:"Mount View", logo:"mount-view", colour:"#2b2440", about:"Indian and Nepalese restaurant.", did:"", link:""},
-    {name:"Bihunkot Sports", logo:"bihunkot", about:"Sports and community development club in Nepal.", did:"", link:""}
-  ],
-
-  // Products you are building. shot = picture in the assets folder
-  products: [
-    {id:"kitchen-ops", name:"Kitchen Ops", status:"In development with Saraswoti Foods", shot:"kitchen-ops.webp", alt:"Kitchen Ops dashboard showing who is on shift, food safety checks and today's rota, with sample data",
-     text:"One app that replaces a restaurant's paper rota, timesheets and food safety folder. Shown here with sample data.",
-     points:["Staff rota with gaps flagged before the week starts","Clock-in and clock-out that feeds the timesheet","Food safety checks designed around CookSafe, the Food Standards Scotland system","End-of-day PDF report, ready to save or send on WhatsApp"]},
-    {id:"ganbatte", name:"Ganbatte Academy", status:"Pre-launch beta", shot:"ganbatte.webp", alt:"Ganbatte Academy logo, a white torii gate with a graduation tassel on red",
-     text:"An exam-prep platform for the Japanese Language Proficiency Test, levels N5 to N3, made for learners in Nepal. Built with AI-assisted development, then reviewed and tested by me.",
-     points:["Timed mock tests with an explanation for every answer","An AI tutor that can be asked about any question","Progress dashboard and a study plan built around the exam date","Kana charts with audio and a quiz that tracks mastery"]},
-    {id:"mounview", name:"Hotel booking website", status:"Demo with sample data", shot:"mounview.webp", alt:"Demo hotel website with a mountain scene and a booking bar",
-     text:"A direct-booking site for a ten-room bed and breakfast, built to show what a small hotel can have without paying commission on every stay.",
-     points:["Guests pick dates and a room, and taken rooms are blocked automatically","Staff see arrivals, departures and a 21-day room calendar","Places ready for card payments, Booking.com and Expedia, not connected yet"]}
-  ],
-
-  // Rows beside About: [label, value]
-  facts: [
-    ["Based in","Falkirk, Scotland"],
-    ["Degree","BSc (Hons) Computing Science, University of Stirling, 2026"],
-    ["Research","Dissertation comparing how well AI-written and human-written stories hold together, using Python, WordNet and Sentence-BERT"],
-    ["Languages","JavaScript, TypeScript, Python, Java, SQL, C"],
-    ["Web","HTML, CSS, React, Node.js, REST APIs"],
-    ["AI and data","LLM integration, NLP, pandas, scikit-learn"],
-    ["Testing and tools","Playwright, Git, FFmpeg"]
-  ]
-};
-</script>
 <header id="bar">
   <nav aria-label="Main">
     <a class="name" href="#top">Kushal Kandel</a>
@@ -313,8 +263,8 @@ const SITE = {
 <section class="hero">
   <canvas id="hall" aria-hidden="true"></canvas>
   <div class="say-hi">
-    <h1><span class="say">I build websites, POS systems, menus and custom software for real businesses.</span><span aria-hidden="true">I build <span class="roll" id="roll"><b class="now">websites</b><b>POS systems</b><b>menus</b><b>custom software</b></span><br>for real businesses.</span></h1>
-    <p class="lede">I'm Kushal Kandel, a software developer in Falkirk, Scotland. I work with businesses in the UK, Nepal and Japan.</p>
+    <h1><span class="say" id="say">I build websites, POS systems, menus and custom software for real businesses.</span><span aria-hidden="true">I build <span class="roll" id="roll"><b class="now">websites</b><b>POS systems</b><b>menus</b><b>custom software</b></span><br>for real businesses.</span></h1>
+    <p class="lede" id="intro">I'm Kushal Kandel, a software developer in Falkirk, Scotland. I work with businesses in the UK, Nepal and Japan.</p>
     <div class="cta"><a class="btn main" href="#contact">Start a project</a><button class="play" id="play"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>Watch video</button></div>
   </div>
   <div class="ring"><ul class="cloud" id="cloud" aria-label="Clients"></ul>
@@ -357,7 +307,7 @@ const SITE = {
 <section class="band" id="about">
   <div class="wrap about">
     <div class="txt"><h2>About me.</h2>
-      <p>I'm a software developer with a Computing Science degree from the University of Stirling, now building for restaurants, travel, education and construction businesses.</p></div>
+      <p id="aboutText">I'm a software developer with a Computing Science degree from the University of Stirling, now building for restaurants, travel, education and construction businesses.</p></div>
     <dl id="facts"></dl>
   </div>
 </section>
@@ -370,10 +320,12 @@ const SITE = {
       <div class="cta" id="social" style="margin-top:30px"></div></div>
     <form id="form">
       <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
-      <label>Business<input id="f-biz" name="business" autocomplete="organization"></label>
+      <label>Your email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Business<input id="f-biz" name="business" autocomplete="organization"></label>
       <label class="full">What do you need?<select id="f-need" name="need"><option>Menu or website design</option><option>POS system</option><option>Printing</option><option>Custom software</option><option>Something else</option></select></label>
       <label class="full">Details<textarea id="f-msg" name="message" required></textarea></label>
-      <button class="btn main">Write the email</button><small>Opens your email app with this filled in.</small>
+      <input type="checkbox" id="f-trap" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none">
+      <button class="btn main" id="send">Write the email</button><small id="sent" role="status">Opens your email app with this filled in.</small>
     </form>
   </div>
 </section>
@@ -381,16 +333,32 @@ const SITE = {
 <footer><strong aria-hidden="true">KK</strong><nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#products">Products</a><a href="#contact">Contact</a><a href="#top">Back to top</a></nav>© <span id="yr">2027</span> Kushal Kandel. Software developer, Falkirk, Scotland.</footer>
 
 <script>
-{
+/* Everything people read on this page comes from content.json. Change it at /admin.html, not here. */
+(async()=>{
+let SITE;try{SITE=window.name==='kk-preview'&&parent.KK_DRAFT}catch{}
+if(!SITE)try{const q=await fetch('content.json',{cache:'no-cache'});if(!q.ok)throw 0;SITE=await q.json()}catch{document.getElementById('clients').innerHTML='<li>The projects could not load. Please refresh the page.</li>';return}
+let fresh={};try{if(window.name==='kk-preview')fresh=parent.KK_FRESH||{}}catch{}
+const pic=s=>fresh[s]||(/^data:image\//.test(s||'')?s:'assets/'+encodeURIComponent(s||'icon.svg')),safe=u=>/^(https?:|mailto:|tel:|#)/i.test(u||'')?u:'#';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ext=u=>/^https?:/.test(u)?' target="_blank" rel="noopener"':'';
-$('clients').innerHTML=SITE.clients.map((c,i)=>`<li id="client-${i+1}"><div class="pic" style="--c:${esc(c.colour||'#fff')}"><img src="assets/${esc(c.logo)}.webp" width="960" height="713" alt="${esc(c.name)} logo" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(c.about)}</p>${c.did?`<p class="did">${esc(c.did)}</p>`:''}${c.link?`<a class="go" href="${esc(c.link)}"${ext(c.link)}>${esc(c.linkText||'Visit website')}</a>`:''}</li>`).join('')+'<li class="next"><a href="#contact">Your business next?<small>Start a project →</small></a></li>';
-$('items').innerHTML=SITE.products.map(p=>`<article class="item" id="${esc(p.id)}"><div class="shot"><i aria-hidden="true"><b></b></i><img src="assets/${esc(p.shot)}" width="1500" height="938" alt="${esc(p.alt)}" loading="lazy"></div><div><p class="st">${esc(p.status)}</p><h3>${esc(p.name)}</h3><p class="d">${esc(p.text)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
+$('clients').innerHTML=SITE.clients.map((c,i)=>`<li id="client-${i+1}"><div class="pic" style="--c:${esc(c.colour||'#fff')}"><img src="${esc(pic(c.logo))}" width="960" height="713" alt="${esc(c.name)} logo" loading="lazy"></div><h3>${esc(c.name)}</h3><p>${esc(c.about)}</p>${c.did?`<p class="did">${esc(c.did)}</p>`:''}${c.link?`<a class="go" href="${esc(safe(c.link))}"${ext(c.link)}>${esc(c.linkText||'Visit website')}</a>`:''}</li>`).join('')+'<li class="next"><a href="#contact">Your business next?<small>Start a project →</small></a></li>';
+$('items').innerHTML=SITE.products.map(p=>`<article class="item" id="${esc(p.id)}"><div class="shot"><i aria-hidden="true"><b></b></i><img src="${esc(pic(p.shot))}" width="1500" height="938" alt="${esc(p.alt)}" loading="lazy"></div><div><p class="st">${esc(p.status)}</p><h3>${esc(p.name)}</h3><p class="d">${esc(p.text)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
 $('facts').innerHTML=SITE.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
+$('intro').textContent=SITE.intro;$('state').firstElementChild.textContent=SITE.statement;$('aboutText').textContent=SITE.about;
+$('roll').innerHTML=SITE.words.map((w,i)=>`<b${i?'':' class="now"'}>${esc(w)}</b>`).join('');$('say').textContent='I build '+SITE.words.join(', ')+' for real businesses.';
+document.querySelectorAll('.serv>li').forEach((li,i)=>{const s=SITE.services[i];if(s){li.querySelector('h3').textContent=s.name;li.querySelector(':scope>p').textContent=s.text}});
+$('f-need').innerHTML=[...SITE.services.map(s=>s.name),'Something else'].map(s=>`<option>${esc(s)}</option>`).join('');
 $('mail').textContent=SITE.email;$('mail').href='mailto:'+SITE.email;$('yr').textContent=new Date().getFullYear();
-$('social').innerHTML=[[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(x[1])}"${ext(x[1])}>${esc(x[2])}</a>`).join('');
-$('form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();
-  location.href='mailto:'+SITE.email+'?subject='+encodeURIComponent(v('f-need')+(v('f-biz')?' for '+v('f-biz'):''))+'&body='+encodeURIComponent(v('f-msg')+'\n\n'+v('f-name')+(v('f-biz')?'\n'+v('f-biz'):''))});
+$('social').innerHTML=[[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(safe(x[1]))}"${ext(x[1])}>${esc(x[2])}</a>`).join('');
+// Enquiries: sent from the page when a form key is set, otherwise written in the visitor's email app
+if(SITE.formKey){$('send').textContent='Send enquiry';$('sent').textContent='I reply by email.'}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim(),subject=v('f-need')+(v('f-biz')?' for '+v('f-biz'):'');
+  if(!SITE.formKey){location.href='mailto:'+SITE.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(v('f-msg')+'\n\n'+v('f-name')+'\n'+v('f-mail')+(v('f-biz')?'\n'+v('f-biz'):''));return}
+  const b=$('send');b.disabled=true;b.textContent='Sending';
+  try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:SITE.formKey,subject,name:v('f-name'),email:v('f-mail'),business:v('f-biz'),need:v('f-need'),message:v('f-msg'),botcheck:$('f-trap').checked})});
+    if(!q.ok||!(await q.json()).success)throw 0;$('form').reset();$('sent').textContent='Thank you, your enquiry has been sent.'}
+  catch{$('sent').textContent='That did not send. Please email '+SITE.email+' instead.'}
+  b.disabled=false;b.textContent='Send enquiry'});
 const menu=$('menu'),open=b=>menu.setAttribute('aria-expanded',b);
 menu.onclick=()=>open(menu.getAttribute('aria-expanded')!=='true');$('links').onclick=()=>open(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -423,7 +391,7 @@ document.querySelectorAll('.work li:not(.next)').forEach(li=>{const c=li.querySe
 
 // ---- Hero: a ring of client logos you can spin, in a hall of moving light ----
 const cloud=$('cloud'),N=SITE.clients.length;
-cloud.innerHTML=SITE.clients.map((c,i)=>`<li><a href="#client-${i+1}" draggable="false" aria-label="${esc(c.name)}"><img src="assets/${esc(c.logo)}.webp" width="960" height="713" alt="" draggable="false"></a></li>`).join('');
+cloud.innerHTML=SITE.clients.map((c,i)=>`<li><a href="#client-${i+1}" draggable="false" aria-label="${esc(c.name)}"><img src="${esc(pic(c.logo))}" width="960" height="713" alt="" draggable="false"></a></li>`).join('');
 const tiles=[...cloud.children],step=Math.PI*2/N;
 let ang=.35,vel=.2,aim=null,drag=null,moved=0,clock=0,last=0,raf=0,inView=false,paused=false,mx=0,my=0,cx=0,cy=0,frontI=-1;
 const drawRing=()=>{const w=cloud.clientWidth,h=cloud.clientHeight,big=innerWidth>860,rx=big?Math.min(w*.4,760):w*.36,ry=big?h*.36:h*.3,far=big?.44:.5;let best=-2,bi=0;
@@ -529,7 +497,9 @@ const hit=b=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),22
   const cells=[...ro.querySelectorAll('button')],[l,rr]=ro.querySelector('p').children;
   const upd=()=>{cells.forEach((b,i)=>b.setAttribute('aria-pressed',on.has(i)));const gap=days.filter((d,i)=>![0,5,10].some(o=>on.has(o+i)));l.textContent=on.size*8+' hours planned';rr.textContent=gap.length?'No cover: '+gap.join(', '):'Every day covered';rr.style.color=gap.length?'#ffb4a3':'#9fe0ba'};
   cells.forEach((b,i)=>b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);upd()});upd()}
-}
+// Content arrived after the page opened, so go to the section named in the link
+if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'})}
+})();
 </script>
 <noscript><p style="padding:24px">Email Kushal at kandelkushal024@gmail.com. Turn on JavaScript to see the client work.</p></noscript>
 </body>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit the website</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+/* The site's own dark, serif and gold look, made quieter for work. Form on the left, the live page on the right. */
+@font-face{font-family:Hanken;src:url(assets/hanken-grotesk.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Gilda;src:url(assets/gilda-display.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#05080f;--up:#0d1629;--ink:#f7f5f0;--mist:#b9c2d3;--gold:#e3b566;--line:rgba(185,197,218,.24)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hanken,system-ui,sans-serif}
+h1,h2{font-family:Gilda,serif;font-weight:400;margin:0;line-height:1.15}h1{font-size:26px}h2{font-size:32px}
+p{margin:0;color:var(--mist)}a{color:var(--gold)}
+button,.file{font:500 16px/1.2 Hanken,sans-serif;color:inherit;background:none;border:1px solid var(--line);border-radius:3px;min-height:44px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.file:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+.gold{background:var(--gold);border-color:var(--gold);color:#05080f;font-weight:600}.gold:hover{background:#f0c981}
+:focus-visible,.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 20px;min-height:66px}
+header h1{margin-right:auto}#state{color:var(--mist);font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);height:calc(100vh - 66px)}
+#form{overflow-y:auto;padding:0 20px 80px}
+#show{border-left:1px solid var(--line);background:#000}iframe{width:100%;height:100%;border:0;display:block}
+.tabs{display:flex;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);margin:0 -20px 26px;padding:0 12px;overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;min-height:52px;padding:0 12px;flex:none}
+.tabs [aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+label{display:grid;gap:6px;font-weight:500;margin-top:16px}label small{font-weight:400;color:var(--mist);font-size:14px}
+input:not([type=file]):not([type=checkbox]),textarea{width:100%;font:16px/1.45 Hanken,sans-serif;color:var(--ink);background:var(--up);border:1px solid #46557a;border-radius:3px;padding:10px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical;field-sizing:content}
+details{border:1px solid var(--line);border-radius:4px;margin-top:12px}details[open]{border-color:var(--gold)}
+summary{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;cursor:pointer;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary img{width:78px;height:58px;object-fit:contain;background:var(--c,#fff);border-radius:3px;flex:none}
+summary em{font-style:normal;font-weight:400;color:#ffb98f;font-size:14px;margin-left:auto;text-align:right}
+.in{padding:0 16px 16px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.row .del{margin-left:auto;color:#ffb4a3}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.add{width:100%;margin-top:14px;border-style:dashed;border-color:var(--gold);color:var(--gold);min-height:56px}
+dialog{background:var(--up);color:var(--ink);border:1px solid var(--line);border-radius:6px;width:min(560px,94vw);padding:26px}dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog ol{padding-left:20px;color:var(--mist)}dialog li{margin:8px 0}
+.check{display:flex;align-items:center;gap:10px}.check input{width:22px;height:22px}
+#say{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9;background:var(--ink);color:#0b1730;border-radius:4px;padding:12px 18px;display:flex;align-items:center;gap:14px;width:max-content;max-width:92vw}
+#say button{border-color:#0b1730;min-height:44px}#say a{color:#0b1730}
+#see{display:none}
+@media(max-width:900px){main{display:block;height:auto}#form{overflow:visible}.tabs{top:66px}#see{display:inline-flex}#show{display:none;position:fixed;inset:66px 0 0;z-index:4}body.seeing #show{display:block}#state{display:none}header{padding:10px 14px}header button{padding:8px 12px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><h1>Edit the website</h1><span id="state"></span><button id="see">Preview</button><button id="undoAll" hidden>Discard</button><button id="pub" class="gold" disabled>Publish</button></header>
+<main>
+  <section id="form"><div class="tabs" role="tablist" aria-label="What to edit"></div><div id="body"><p>Loading.</p></div></section>
+  <section id="show" aria-label="Preview"><iframe name="kk-preview" title="Preview of the website"></iframe></section>
+</main>
+<div id="say" role="status" hidden></div>
+<dialog id="link" aria-labelledby="lt"><form method="dialog">
+  <h2 id="lt">Connect once to publish</h2>
+  <p style="margin-top:12px">Publishing needs a GitHub key that only you have. It can change this one website and nothing else.</p>
+  <ol><li><a id="mk" target="_blank" rel="noopener">Open the key page on GitHub</a>. The name and permission are filled in.</li><li>Under Repository access, choose Only select repositories, then pick <b id="rn"></b>.</li><li>Press Generate token, copy it and paste it here.</li></ol>
+  <label>GitHub key<input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_"></label>
+  <label class="check"><input id="keep" type="checkbox"> Remember it on this device</label>
+  <p id="err" role="alert" style="color:#ffb4a3;margin-top:12px"></p>
+  <div class="row"><button class="gold" id="join" value="ok">Connect and publish</button><button value="no" formnovalidate>Cancel</button></div>
+</form></dialog>
+<script>
+{
+const REPO='rubinkandel-design/rubinkandel-design.github.io',BRANCH='main',API='https://api.github.com/repos/'+REPO+'/';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),copy=o=>JSON.parse(JSON.stringify(o));
+const box={get:(s,k)=>{try{return s.getItem(k)}catch{return null}},set:(s,k,v)=>{try{v===null?s.removeItem(k):s.setItem(k,v);return true}catch{return false}}};
+const frame=document.querySelector('iframe');let live=null,data=null,tab='clients',openAt=null,timer=0,busy=false;
+
+// ---------- what can be edited ----------
+const TABS={clients:'Clients',products:'Products',words:'Wording',contact:'Contact'};
+const CLIENT=[['name','Name'],['about','Who they are'],['did','What you made for them','For example: Website and business cards'],['link','Their website','Leave empty if there is none']];
+const PRODUCT=[['name','Name'],['status','Status','For example: In development'],['text','Description','',1],['points','What it does','One per line',2]];
+const PAGE={words:[['words','Words that change in the headline','One per line. The headline reads: I build ... for real businesses.',2],['intro','Line under the headline','',1],['statement','Big statement that lights up','',1],['about','About me','',1],['facts','Facts beside About me','One per line, written as Label: value',3]],
+  contact:[['email','Email'],['phone','Phone','Leave empty to hide it'],['linkedin','LinkedIn address'],['github','GitHub address'],['formKey','Enquiry form key','With a key, enquiries are sent from the page to your inbox. Without one, the form opens the visitor\'s email app.']]};
+const show=(v,k)=>k===2?(v||[]).join('\n'):k===3?(v||[]).map(x=>x.join(': ')).join('\n'):v??'';
+const read=(s,k)=>k===2?s.split('\n').map(x=>x.trim()).filter(Boolean):k===3?s.split('\n').filter(x=>x.trim()).map(x=>{const i=x.indexOf(':');return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]}):s;
+const field=(o,at,[key,label,hint,kind])=>`<label>${label}${hint?`<small>${hint}</small>`:''}${kind?`<textarea id="${at}-${key}" data-at="${at}" data-key="${key}" data-kind="${kind}">${esc(show(o[key],kind))}</textarea>`:`<input id="${at}-${key}" data-at="${at}" data-key="${key}" value="${esc(o[key])}">`}</label>`;
+const fresh=window.KK_FRESH={};
+const src=s=>fresh[s]||(/^data:image\//.test(s||'')?s:'assets/'+encodeURIComponent(s||'icon.svg'));
+
+const draw=()=>{
+  document.querySelector('.tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${v}</button>`).join('');
+  const list=tab==='clients'||tab==='products';
+  if(list){const f=tab==='clients'?CLIENT:PRODUCT,pk=tab==='clients'?'logo':'shot';
+    $('body').innerHTML=data[tab].map((o,i)=>`<details data-i="${i}"${openAt===i?' open':''}><summary><img src="${esc(src(o[pk]))}" alt="" style="--c:${/^#[0-9a-f]{3,8}$/i.test(o.colour||'')?o.colour:'#fff'}"><span>${esc(o.name)||'New'}</span>${tab==='clients'&&!o.did?'<em>Add what you made</em>':''}</summary><div class="in">${f.map(x=>field(o,tab+'.'+i,x)).join('')}
+      <div class="row"><label class="file" style="margin:0">Change ${pk==='logo'?'logo':'picture'}<input type="file" accept="image/*" data-pic="${i}"></label><button data-move="-1" data-of="${i}"${i?'':' disabled'}>Move up</button><button data-move="1" data-of="${i}"${i<data[tab].length-1?'':' disabled'}>Move down</button><button class="del" data-del="${i}">Remove</button></div></div></details>`).join('')+`<button class="add" id="add">Add a ${tab==='clients'?'client':'product'}</button>`;
+  }else $('body').innerHTML=PAGE[tab].map(x=>field(data,'page',x)).join('')+(tab==='words'?data.services.map((s,i)=>field(s,'services.'+i,['name','Service '+(i+1)])+field(s,'services.'+i,['text','Service '+(i+1)+' description','',1])).join(''):'');
+};
+const changed=()=>JSON.stringify(data)!==JSON.stringify(live.data);
+const status=()=>{const c=changed();$('pub').disabled=!c||busy;$('undoAll').hidden=!c||busy;$('state').textContent=busy?'Publishing':c?'Changes not published yet':'Everything is published'};
+const touch=()=>{status();if(!box.set(localStorage,'kk-draft',changed()?JSON.stringify({base:live.sha,data}):null))say('This device is out of space for drafts. Publish before you close the page.');clearTimeout(timer);timer=setTimeout(preview,500)};
+let keepY=0;
+const preview=()=>{window.KK_DRAFT=data;try{keepY=frame.contentWindow.scrollY||keepY}catch{}
+  frame.onload=()=>setTimeout(()=>{try{frame.contentWindow.scrollTo({top:keepY,behavior:'instant'})}catch{}},120);frame.src='index.html'};
+const say=(html,act)=>{const s=$('say');s.innerHTML=html;if(act){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{act();s.hidden=true};s.append(b)}s.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>s.hidden=true,9000)};
+
+// ---------- editing ----------
+const at=p=>p==='page'?data:data[p.split('.')[0]][+p.split('.')[1]];
+$('body').addEventListener('input',e=>{const d=e.target.dataset;if(!d.key)return;at(d.at)[d.key]=read(e.target.value,+d.kind||0);
+  if(d.key==='name'){const s=e.target.closest('details');if(s)s.querySelector('summary span').textContent=e.target.value||'New'}
+  if(d.key==='did'){const m=e.target.closest('details').querySelector('em');if(m)m.hidden=!!e.target.value.trim()}touch()});
+$('body').addEventListener('toggle',e=>{if(e.target.open){openAt=+e.target.dataset.i;document.querySelectorAll('details[open]').forEach(x=>{if(x!==e.target)x.open=false})}},true);
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.dataset.tab;if(t){tab=t;openAt=null;draw();scrollTo(0,0);$('form').scrollTop=0}});
+$('body').addEventListener('click',e=>{const d=e.target.dataset,l=data[tab];
+  if(e.target.id==='add'){l.push(tab==='clients'?{name:'',logo:'icon.svg',about:'',did:'',link:''}:{id:'item-'+Date.now().toString(36),name:'',status:'',shot:'icon.svg',alt:'',text:'',points:[]});openAt=l.length-1;draw();touch();$(tab+'.'+openAt+'-name').focus()}
+  if(d.move){const i=+d.of,j=i+ +d.move;[l[i],l[j]]=[l[j],l[i]];openAt=j;draw();touch()}
+  if(d.del){const i=+d.del,[x]=l.splice(i,1),was=tab;openAt=null;draw();touch();say(esc(x.name||'Item')+' removed.',()=>{data[was].splice(i,0,x);tab=was;draw();touch()})}});
+
+// Pictures are resized here, so any photo from a phone works
+$('body').addEventListener('change',async e=>{const i=e.target.dataset.pic;if(i===undefined||!e.target.files[0])return;const o=data[tab][+i],logo=tab==='clients';
+  try{const url=URL.createObjectURL(e.target.files[0]),im=new Image();im.src=url;await im.decode();
+    const w=logo?960:1500,h=logo?713:938,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+    const iw=im.naturalWidth||600,ih=im.naturalHeight||450;let bg='#ffffff';
+    if(logo){g.drawImage(im,0,0,w,h);const p=g.getImageData(2,2,1,1).data;g.clearRect(0,0,w,h);if(p[3]>250&&Math.min(p[0],p[1],p[2])<240)bg='#'+[p[0],p[1],p[2]].map(n=>n.toString(16).padStart(2,'0')).join('')}
+    g.fillStyle=bg;g.fillRect(0,0,w,h);const k=logo?Math.min(w*.86/iw,h*.84/ih):Math.max(w/iw,h/ih);g.drawImage(im,(w-iw*k)/2,logo?(h-ih*k)/2:0,iw*k,ih*k);URL.revokeObjectURL(url);
+    o[logo?'logo':'shot']=c.toDataURL('image/webp',.86);if(logo){if(bg==='#ffffff')delete o.colour;else o.colour=bg}else o.alt=(o.name||'Product')+' screenshot';openAt=+i;draw();touch()}
+  catch{say('That picture could not be opened. Try a PNG or JPG.')}});
+$('see').onclick=()=>{$('see').textContent=document.body.classList.toggle('seeing')?'Edit':'Preview'};
+$('undoAll').onclick=()=>{const was=data;data=copy(live.data);draw();touch();say('Changes discarded.',()=>{data=was;draw();touch()})};
+
+// ---------- publishing: one commit to the website's GitHub repository ----------
+let key=box.get(sessionStorage,'kk-key')||box.get(localStorage,'kk-key');
+const gh=async(path,body,method)=>{const q=await fetch(API+path,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+key},body:body&&JSON.stringify(body)});
+  if(!q.ok){const x=new Error(q.status===401?'GitHub did not accept that key. It may have expired.':q.status===403||q.status===404?'That key cannot change this website. Check that you picked the right repository.':q.status===422||q.status===409?'The website changed while you were publishing. Try again.':'GitHub answered with an error ('+q.status+').');x.key=[401,403,404].includes(q.status);throw x}return q.json()};
+const b64=s=>{let o='';new TextEncoder().encode(s).forEach(b=>o+=String.fromCharCode(b));return btoa(o)};
+const shaOf=async text=>{const t=new TextEncoder().encode(text),h=new TextEncoder().encode('blob '+t.length+'\0'),a=new Uint8Array(h.length+t.length);a.set(h);a.set(t,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',a))].map(b=>b.toString(16).padStart(2,'0')).join('')};
+const check=()=>{const c=data.clients.find(x=>!x.name.trim());if(c)return'One client has no name yet.';if(data.products.some(x=>!x.name.trim()))return'One product has no name yet.';if(!data.words.length)return'Add at least one headline word.';if(!/^\S+@\S+\.\S+$/.test(data.email))return'The email address does not look right.';
+  for(const x of data.clients)if(x.link&&!/^(https?:\/\/|#)/i.test(x.link))x.link='https://'+x.link;for(const k of['linkedin','github'])if(data[k]&&!/^https?:\/\//i.test(data[k]))data[k]='https://'+data[k]};
+const publish=async()=>{const bad=check();if(bad)return say(esc(bad));if(!key){$('err').textContent='';$('link').showModal();return}
+  busy=true;status();
+  try{const head=(await gh('git/ref/heads/'+BRANCH)).object.sha,base=(await gh('git/commits/'+head)).tree.sha,now=(await gh('git/trees/'+base)).tree.find(x=>x.path==='content.json');
+    if(now&&now.sha!==live.sha)throw new Error('The website was changed somewhere else since you opened this page. Copy any new text, then refresh and try again.');
+    const out=copy(data),tree=[],stamp=Date.now().toString(36);let n=0;
+    for(const [o,k] of[...out.clients.map(c=>[c,'logo']),...out.products.map(p=>[p,'shot'])]){const m=/^data:image\/(webp|png|jpeg);base64,(.+)$/.exec(o[k]||'');if(!m)continue;
+      const name=(o.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'picture')+'-'+stamp+(n++)+'.'+m[1].replace('jpeg','jpg');
+      tree.push({path:'assets/'+name,mode:'100644',type:'blob',sha:(await gh('git/blobs',{content:m[2],encoding:'base64'})).sha});fresh[name]=o[k];o[k]=name}
+    const text=JSON.stringify(out,null,2)+'\n',blob=(await gh('git/blobs',{content:b64(text),encoding:'base64'})).sha;tree.push({path:'content.json',mode:'100644',type:'blob',sha:blob});
+    const t=await gh('git/trees',{base_tree:base,tree}),c=await gh('git/commits',{message:'Update website content',tree:t.sha,parents:[head]});await gh('git/refs/heads/'+BRANCH,{sha:c.sha,force:false},'PATCH');
+    // New pictures stay on screen from memory until the live site has them
+    live={sha:blob,data:out};data=copy(out);box.set(localStorage,'kk-draft',null);busy=false;draw();status();say('Published. The website updates in a minute or two. <a href="./">Open it</a>')}
+  catch(x){busy=false;status();if(x.key){key=null;box.set(sessionStorage,'kk-key',null);box.set(localStorage,'kk-key',null);$('err').textContent=x.message;$('link').showModal()}else say(esc(x instanceof TypeError?'Could not reach GitHub. Your changes are still here.':x.message))}};
+$('pub').onclick=publish;$('rn').textContent=REPO.split('/')[1];
+$('mk').href='https://github.com/settings/personal-access-tokens/new?name=Website+editor&description=Edits+my+website&target_name='+REPO.split('/')[0]+'&expires_in=366&contents=write';
+$('link').addEventListener('close',()=>{const v=$('tok').value.trim();$('tok').value='';if($('link').returnValue!=='ok'||!v)return;key=v;box.set(sessionStorage,'kk-key',v);if($('keep').checked)box.set(localStorage,'kk-key',v);publish()});
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+
+// ---------- start ----------
+(async()=>{try{const q=await fetch('content.json',{cache:'no-store'});if(!q.ok)throw 0;const text=await q.text();live={sha:await shaOf(text),data:JSON.parse(text)}}catch{$('body').innerHTML='<p>The website content could not load. Refresh to try again.</p>';return}
+  data=copy(live.data);let d=null;try{d=JSON.parse(box.get(localStorage,'kk-draft'))}catch{}
+  if(d&&d.data){if(d.base===live.sha){data=d.data;say('Your unpublished changes are back.')}else{const old=d.data;say('The website has changed since your last draft. Undo brings the old draft back.',()=>{data=old;draw();touch()})}}
+  draw();status();preview()})();
+}
+</script>
+</body>
+</html>
