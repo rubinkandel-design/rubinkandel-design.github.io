@@ -199,6 +199,11 @@ dl{margin:0}
 dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
 dt{font:400 20px/1.5 var(--serif)}dd{margin:0;color:var(--soft)}
 
+/* WhatsApp: a round button that appears after the opening, and one in the contact section */
+#wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:20px;z-index:15;width:60px;height:60px;border-radius:50%;background:#25d366;color:#05080f;display:grid;place-items:center;box-shadow:0 12px 30px -6px #000;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.3),visibility .3s}
+#wa.up{opacity:1;visibility:visible;transform:none}#wa:hover{background:#4be183}#wa[hidden]{display:none}
+.btn svg{margin-right:10px}
+
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,104px)}
 .contact p{color:var(--mist);margin:20px 0 28px;font-size:19px}
@@ -269,6 +274,7 @@ form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1
   <div class="ring"><ul class="cloud" id="cloud" aria-label="Clients"></ul>
     <div class="now-line"><button id="pause" aria-label="Pause movement"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span id="front" aria-hidden="true"></span></div></div>
 </section>
+<a id="wa" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" hidden><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <dialog id="film" aria-label="Video"><button id="shut">Close</button><video src="assets/film.mp4" controls playsinline preload="none"></video></dialog>
 
 <section class="state" id="state" aria-label="How I work"><p>I take the messy, manual jobs in a business and turn them into software people find easy to use. You deal with me directly, from the first conversation to launch.</p></section>
@@ -348,7 +354,8 @@ $('roll').innerHTML=SITE.words.map((w,i)=>`<b${i?'':' class="now"'}>${esc(w)}</b
 document.querySelectorAll('.serv>li').forEach((li,i)=>{const s=SITE.services[i];if(s){li.querySelector('h3').textContent=s.name;li.querySelector(':scope>p').textContent=s.text}});
 $('f-need').innerHTML=[...SITE.services.map(s=>s.name),'Something else'].map(s=>`<option>${esc(s)}</option>`).join('');
 $('mail').textContent=SITE.email;$('mail').href='mailto:'+SITE.email;$('yr').textContent=new Date().getFullYear();
-$('social').innerHTML=[[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(safe(x[1]))}"${ext(x[1])}>${esc(x[2])}</a>`).join('');
+const wa=SITE.whatsapp?'https://wa.me/'+SITE.whatsapp.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'44'):'';if(wa){$('wa').href=wa;$('wa').hidden=false}
+$('social').innerHTML=[[SITE.whatsapp,wa,'WhatsApp '+SITE.whatsapp],[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(safe(x[1]))}"${ext(x[1])}>${x[1]===wa?$('wa').innerHTML.replace(/32/g,'22'):''}${esc(x[2])}</a>`).join('');
 // Enquiries: sent from the page when a form key is set, otherwise written in the visitor's email app
 if(SITE.formKey){$('send').textContent='Send enquiry';$('sent').textContent='I reply by email.'}
 $('form').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).value.trim(),subject=v('f-need')+(v('f-biz')?' for '+v('f-biz'):'');
@@ -367,7 +374,7 @@ const watch=(el,fn,o)=>{const io=new IntersectionObserver(e=>fn(e[e.length-1].is
 // ---- Scroll: progress line, current section in the menu, screenshots that stand up as they arrive ----
 const shots=[...document.querySelectorAll('.shot')],secs=['work','services','products','about'].map($);let queued=false;
 const st=$('state').firstElementChild;st.innerHTML='<span>'+st.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ')+'</span>';const lit=[...st.firstChild.children];
-const onScroll=()=>{queued=false;$('bar').classList.toggle('solid',scrollY>40);
+const onScroll=()=>{queued=false;$('bar').classList.toggle('solid',scrollY>40);$('wa').classList.toggle('up',scrollY>innerHeight*.6&&$('contact').getBoundingClientRect().top>innerHeight*.6);
   $('prog').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight||1),0,1)})`;
   let cur='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id;if($('contact').getBoundingClientRect().top<innerHeight*.45)cur='';
   for(const a of document.querySelectorAll('.links a'))a.hash==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
