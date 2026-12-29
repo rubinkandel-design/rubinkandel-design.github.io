@@ -2,7 +2,7 @@
   "email": "kandelkushal024@gmail.com",
   "phone": "",
   "linkedin": "",
-  "github": "https://github.com/rubinkandel-design",
+  "github": "",
   "formKey": "",
   "title": "Software Developer",
   "words": [
@@ -115,7 +115,7 @@
       "status": "Pre-launch beta",
       "shot": "ganbatte.webp",
       "alt": "Ganbatte Academy logo, a white torii gate with a graduation tassel on red",
-      "text": "An exam-prep platform for the Japanese Language Proficiency Test, levels N5 to N3, made for learners in Nepal. Built with AI-assisted development, then reviewed and tested by me.",
+      "text": "An exam-prep platform for the Japanese Language Proficiency Test, levels N5 to N3, made for learners in Nepal. Powered by AI.",
       "points": [
         "Timed mock tests with an explanation for every answer",
         "An AI tutor that can be asked about any question",
