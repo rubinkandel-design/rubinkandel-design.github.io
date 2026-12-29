@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kushalkandel.com/">
 <meta property="og:title" content="Kushal Kandel, Software Developer">
-<meta property="og:description" content="Websites, POS systems and custom software for real businesses.">
+<meta property="og:description" content="Websites, POS systems, menus and custom software to grow your business.">
 <meta property="og:image" content="https://kushalkandel.com/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05080f">
@@ -234,7 +234,7 @@ footer a{color:var(--gold);padding:8px 0;text-underline-offset:6px}
 .links .btn{margin:18px 0 0;min-height:52px;border-bottom:0}
 }
 @media(max-width:700px){
-.hero h1{font-size:min(10.2vw,62px);line-height:1.12}.hero h1 br{display:none}.roll{display:grid;width:auto!important}
+.hero h1{font-size:min(9.3vw,62px);line-height:1.12}.hero h1 br{display:none}.roll{display:grid;width:auto!important}
 .work{grid-template-columns:1fr 1fr;gap:36px 16px;padding-bottom:40px}.next{grid-column:1/-1}.next a{aspect-ratio:auto;padding:44px 20px}
 .work h3{font-size:21px;margin-top:14px}.work p{font-size:16px;line-height:1.45}
 }
@@ -263,7 +263,7 @@ form{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1
 <section class="hero">
   <canvas id="hall" aria-hidden="true"></canvas>
   <div class="say-hi">
-    <h1><span class="say" id="say">I build websites, POS systems, menus and custom software for real businesses.</span><span aria-hidden="true">I build <span class="roll" id="roll"><b class="now">websites</b><b>POS systems</b><b>menus</b><b>custom software</b></span><br>for real businesses.</span></h1>
+    <h1><span class="say" id="say">I build websites, POS systems, menus and custom software to grow your business.</span><span aria-hidden="true">I build <span class="roll" id="roll"><b class="now">websites</b><b>POS systems</b><b>menus</b><b>custom software</b></span><br><span id="tail">to grow your business.</span></span></h1>
     <p class="lede" id="intro">I'm Kushal Kandel, a software developer in Falkirk, Scotland. I work with businesses in the UK, Nepal and Japan.</p>
     <div class="cta"><a class="btn main" href="#contact">Start a project</a><button class="play" id="play"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i>Watch video</button></div>
   </div>
@@ -345,7 +345,7 @@ $('clients').innerHTML=SITE.clients.map((c,i)=>`<li id="client-${i+1}"><div clas
 $('items').innerHTML=SITE.products.map(p=>`<article class="item" id="${esc(p.id)}"><div class="shot"><i aria-hidden="true"><b></b></i><img src="${esc(pic(p.shot))}" width="1500" height="938" alt="${esc(p.alt)}" loading="lazy"></div><div><p class="st">${esc(p.status)}</p><h3>${esc(p.name)}</h3><p class="d">${esc(p.text)}</p><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></article>`).join('');
 $('facts').innerHTML=SITE.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
 $('intro').textContent=SITE.intro;$('state').firstElementChild.textContent=SITE.statement;$('aboutText').textContent=SITE.about;
-$('roll').innerHTML=SITE.words.map((w,i)=>`<b${i?'':' class="now"'}>${esc(w)}</b>`).join('');$('say').textContent='I build '+SITE.words.join(', ')+' for real businesses.';
+$('roll').innerHTML=SITE.words.map((w,i)=>`<b${i?'':' class="now"'}>${esc(w)}</b>`).join('');$('say').textContent='I build '+SITE.words.join(', ')+' '+SITE.tail;$('tail').textContent=SITE.tail;
 document.querySelectorAll('.serv>li').forEach((li,i)=>{const s=SITE.services[i];if(s){li.querySelector('h3').textContent=s.name;li.querySelector(':scope>p').textContent=s.text}});
 $('f-need').innerHTML=[...SITE.services.map(s=>s.name),'Something else'].map(s=>`<option>${esc(s)}</option>`).join('');
 $('mail').textContent=SITE.email;$('mail').href='mailto:'+SITE.email;$('yr').textContent=new Date().getFullYear();
