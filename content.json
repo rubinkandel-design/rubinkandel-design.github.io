@@ -93,8 +93,32 @@
     {
       "name": "Custom software",
       "text": "Rotas, bookings, records and reports, built for the job you do on paper today."
+    },
+    {
+      "name": "Social media",
+      "text": "Posts planned, designed and published for you, so your pages stay active while you run the business."
     }
   ],
+  "steps": [
+    [
+      "You ask for a quote",
+      "Tell me what you need using the form. It takes about two minutes."
+    ],
+    [
+      "You get a clear plan",
+      "I reply with a price, what is included and how long it should take."
+    ],
+    [
+      "You see it as it grows",
+      "I share previews along the way, so you can ask for changes before it is finished."
+    ],
+    [
+      "It goes live",
+      "I set everything up and show you how to use it."
+    ]
+  ],
+  "budgetFrom": "400",
+  "budgetTo": "10000",
   "products": [
     {
       "id": "kitchen-ops",
