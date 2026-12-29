@@ -75,7 +75,7 @@ const frame=document.querySelector('iframe');let live=null,data=null,tab='client
 const TABS={clients:'Clients',products:'Products',words:'Wording',contact:'Contact'};
 const CLIENT=[['name','Name'],['about','Who they are'],['did','What you made for them','For example: Website and business cards'],['link','Their website','Leave empty if there is none']];
 const PRODUCT=[['name','Name'],['status','Status','For example: In development'],['text','Description','',1],['points','What it does','One per line',2]];
-const PAGE={words:[['words','Words that change in the headline','One per line. They follow "I build".',2],['tail','End of the headline'],['intro','Line under the headline','',1],['statement','Big statement that lights up','',1],['about','About me','',1],['facts','Facts beside About me','One per line, written as Label: value',3]],
+const PAGE={words:[['title','Headline'],['words','Services that change under the headline','One per line',2],['intro','Line under the headline','',1],['statement','Big statement that lights up','',1],['about','About me','',1],['facts','Facts beside About me','One per line, written as Label: value',3]],
   contact:[['email','Email'],['phone','Phone','Leave empty to hide it'],['linkedin','LinkedIn address'],['github','GitHub address'],['formKey','Enquiry form key','With a key, enquiries are sent from the page to your inbox. Without one, the form opens the visitor\'s email app.']]};
 const show=(v,k)=>k===2?(v||[]).join('\n'):k===3?(v||[]).map(x=>x.join(': ')).join('\n'):v??'';
 const read=(s,k)=>k===2?s.split('\n').map(x=>x.trim()).filter(Boolean):k===3?s.split('\n').filter(x=>x.trim()).map(x=>{const i=x.indexOf(':');return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+1).trim()]}):s;
