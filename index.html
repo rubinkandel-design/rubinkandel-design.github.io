@@ -173,6 +173,20 @@ dialog button{display:block;margin:0 0 10px auto;min-width:48px;min-height:48px;
 .demo .rota [aria-pressed=true]{background:var(--gold);color:var(--navy)}
 .rota p{display:flex;justify-content:space-between;gap:12px;color:var(--ivory);margin:0;max-width:none;font-weight:600;font-size:16px}
 
+/* social media */
+.serv .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(20px,4vw,56px);align-items:center}
+#d-social{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:22px;align-items:center}
+.post{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 20px 36px -16px #000;max-width:270px;width:100%;justify-self:center}
+.by{display:flex;align-items:center;gap:9px;padding:11px 12px;font-weight:600}.by b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold)}.by span{margin-left:auto;font-weight:400;font-size:14px;color:#5a6784}
+.art{height:168px;display:grid;place-items:center;text-align:center;padding:14px;font:400 32px/1.08 var(--serif);animation:pop2 .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop2{from{transform:translateX(100%)}}
+.serv .post p{margin:0;padding:11px 12px 13px;color:#0b1730;min-height:62px}
+.plan{display:grid;gap:10px}
+.demo .plan button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#24406f;color:var(--ivory);min-height:56px;text-align:left}
+.demo .plan button span{font-weight:400;font-size:14px}
+.demo .plan [aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media(max-width:760px){.serv .wide{display:block}#d-social{padding:12px;gap:10px}.art{font-size:25px;height:150px}.demo .plan button{display:block}.demo .plan button span{display:block}.by span{display:none}}
+
 /* products */
 .prod{background:var(--navy2)}
 .item{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -199,6 +213,11 @@ dialog button{display:block;margin:0 0 10px auto;min-width:48px;min-height:48px;
 dl{margin:0}
 dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
 dt{font:400 20px/1.5 var(--serif)}dd{margin:0;color:var(--soft)}
+
+/* WhatsApp: a round button that appears after the opening, and one in the contact section */
+#wa{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:20px;z-index:15;width:60px;height:60px;border-radius:50%;background:#25d366;color:#05080f;display:grid;place-items:center;box-shadow:0 12px 30px -6px #000;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.3),visibility .3s}
+#wa.up{opacity:1;visibility:visible;transform:none}#wa:hover{background:#4be183}#wa[hidden]{display:none}
+.btn svg{margin-right:10px}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,104px)}
@@ -277,7 +296,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
 .how li::before{content:counter(s);font:400 54px/1 var(--serif);color:var(--gold)}
 .how h3{margin:14px 0 8px;font-size:26px}.how p{color:var(--soft)}
 @media(max-width:1000px){.how{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr);gap:26px}.how li{display:grid;grid-template-columns:52px minmax(0,1fr)}.how li::before{grid-row:span 2}.how h3{margin-top:4px}#form fieldset{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}.pick.two{grid-template-columns:1fr 1fr}.move .main{flex:1}}
+@media(max-width:560px){.how{grid-template-columns:minmax(0,1fr);gap:26px}.how li{display:grid;grid-template-columns:52px minmax(0,1fr)}.how li::before{grid-row:span 2}.how h3{margin-top:4px}#form fieldset{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}.pick.two{grid-template-columns:1fr 1fr}.move .btn:not(.back){flex:1 1 44%}}
 </style>
 </head>
 <body>
@@ -303,6 +322,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
   <div class="ring"><ul class="cloud" id="cloud" aria-label="Clients"></ul>
     <div class="now-line"><button id="pause" aria-label="Pause movement"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span id="front" aria-hidden="true"></span></div></div>
 </section>
+<a id="wa" target="_blank" rel="noopener" aria-label="Message me on WhatsApp" hidden><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <dialog id="film" aria-label="Video"><button id="shut">Close</button><video src="assets/film.mp4" controls playsinline preload="none"></video></dialog>
 
 <section class="state" id="state" aria-label="How I work"><p>I take the messy, manual jobs in a business and turn them into software people find easy to use. You deal with me directly, from the first conversation to launch.</p></section>
@@ -316,7 +336,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
 
 <section class="band dark" id="services">
   <div class="wrap">
-    <div class="head"><h2>Everything your business runs on.</h2><p>Four small working examples. Tap them and see.</p></div>
+    <div class="head"><h2>Everything your business runs on.</h2><p>Five small working examples. Tap them and see.</p></div>
     <ul class="serv">
       <li><div class="demo" id="d-menu"><div class="phone" aria-hidden="true"><strong>Lunch menu</strong><span>Veg momo<b>£6.50</b></span><span>Chicken curry<b>£9.95</b></span><span>Garlic naan<b>£3.25</b></span><em>Book a table</em></div><div class="sw" role="group" aria-label="Change the design"></div></div>
         <h3>Menu and website design</h3><p>Menus and websites that are clear on a phone, quick to load and easy to keep up to date.</p></li>
@@ -326,6 +346,8 @@ dl div{grid-template-columns:minmax(0,1fr)}
         <h3>Printing solutions</h3><p>Printed menus, cards and signs that match your website and your brand.</p></li>
       <li><div class="demo" id="d-rota"><div class="rota"></div></div>
         <h3>Custom software</h3><p>Rotas, bookings, records and reports, built for the job you do on paper today.</p></li>
+      <li class="wide"><div class="demo" id="d-social"><div class="post" aria-hidden="true"><div class="by"><b></b>Your business<span></span></div><div class="art"></div><p></p></div><div class="plan" role="group" aria-label="Planned posts"></div></div>
+        <div><h3>Social media</h3><p></p></div></li>
     </ul>
   </div>
 </section>
@@ -371,7 +393,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
         <label>Email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
         <label><span>Phone <i>Optional</i></span><input id="f-tel" name="phone" type="tel" autocomplete="tel"></label>
         <input type="checkbox" id="f-trap" name="botcheck" tabindex="-1" aria-hidden="true" style="display:none"></fieldset>
-      <div class="move" id="move"><button type="button" class="btn back" id="back" hidden>Back</button><button class="btn main" id="send">Next</button><small id="sent" role="status"></small></div>
+      <div class="move" id="move"><button type="button" class="btn back" id="back" hidden>Back</button><button class="btn main" id="send">Next</button><button type="button" class="btn" id="viaWa" hidden>Send on WhatsApp</button><small id="sent" role="status"></small></div>
       <div id="done" hidden><h3 tabindex="-1"></h3><p></p><pre id="sum"></pre><div class="move"><button type="button" class="btn main" id="copy">Copy the details</button><button type="button" class="btn back" id="again">Start again</button></div></div>
     </form>
   </div>
@@ -393,32 +415,35 @@ $('items').innerHTML=SITE.products.map(p=>`<article class="item" id="${esc(p.id)
 $('facts').innerHTML=SITE.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('');
 $('intro').textContent=SITE.intro;$('state').firstElementChild.textContent=SITE.statement;$('aboutText').textContent=SITE.about;
 $('roll').innerHTML=SITE.words.map((w,i)=>`<b${i?'':' class="now"'}>${esc(w)}</b>`).join('');$('title').textContent=SITE.title;$('say').textContent=SITE.title+'. '+SITE.words.join(', ')+'.';
-document.querySelectorAll('.serv>li').forEach((li,i)=>{const s=SITE.services[i];if(s){li.querySelector('h3').textContent=s.name;li.querySelector(':scope>p').textContent=s.text}});
+document.querySelectorAll('.serv>li').forEach((li,i)=>{const s=SITE.services[i];if(s){li.querySelector('h3').textContent=s.name;(li.querySelector(':scope>p')||li.querySelector(':scope>div:last-child>p')).textContent=s.text}});
 $('steps').innerHTML=SITE.steps.map(s=>`<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></li>`).join('');
-document.querySelectorAll('.serv>li').forEach((li,i)=>{if(SITE.services[i])li.insertAdjacentHTML('beforeend',`<a class="ask" href="#contact" data-need="${i}">Get a quote<span class="say"> for ${esc(SITE.services[i].name)}</span></a>`)});
+document.querySelectorAll('.serv>li').forEach((li,i)=>{if(SITE.services[i])(li.className==='wide'?li.lastElementChild:li).insertAdjacentHTML('beforeend',`<a class="ask" href="#contact" data-need="${i}">Get a quote<span class="say"> for ${esc(SITE.services[i].name)}</span></a>`)});
 $('mail').textContent=SITE.email;$('mail').href='mailto:'+SITE.email;$('yr').textContent=new Date().getFullYear();
-$('social').innerHTML=[[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(safe(x[1]))}"${ext(x[1])}>${esc(x[2])}</a>`).join('');
+const wa=SITE.whatsapp?'https://wa.me/'+SITE.whatsapp.replace(/\D/g,'').replace(/^00/,'').replace(/^0/,'44'):'';if(wa){$('wa').href=wa;$('wa').hidden=false}
+$('social').innerHTML=[[SITE.whatsapp,wa,'WhatsApp '+SITE.whatsapp],[SITE.phone,'tel:'+SITE.phone.replace(/\s/g,''),SITE.phone],[SITE.linkedin,SITE.linkedin,'LinkedIn'],[SITE.github,SITE.github,'GitHub']].filter(x=>x[0]).map(x=>`<a class="btn" href="${esc(safe(x[1]))}"${ext(x[1])}>${x[1]===wa?$('wa').innerHTML.replace(/32/g,'22'):''}${esc(x[2])}</a>`).join('');
 // Quote form: four short steps. Sent from the page when a form key is set, otherwise written in the visitor's email app.
 const needs=[...SITE.services.map(s=>s.name),'Something else'],
   MORE=[[['Do you have a website now?',['No, this is the first','Yes, it needs a redesign','Yes, small changes only']],['Roughly how many pages?',['One page','2 to 5','6 to 15','More than 15','Not sure']]],
     [['How many tills or devices?',['1','2 to 3','4 or more','Not sure']],['What do you use now?',['Nothing yet','Paper or a cash register','Another POS system']]],
     [['What should be printed?',['Menus','Business cards','Signs or posters','A mix of these']],['How many?',['Up to 50','50 to 250','More than 250','Not sure']]],
-    [['Who will use it?',['Just me','My team','My customers','Team and customers']],['How is the job done today?',['On paper','In spreadsheets','In other software','It is a new idea']]]],
+    [['Who will use it?',['Just me','My team','My customers','Team and customers']],['How is the job done today?',['On paper','In spreadsheets','In other software','It is a new idea']]],
+    [['Which pages do you have now?',['None yet','Facebook','Instagram or TikTok','Several']],['How often should we post?',['Once a week','2 to 3 times a week','Every day','Not sure']]]],
   form=$('form'),sets=[...form.querySelectorAll('fieldset')],opt=(type,name,list,q)=>(q?`<b>${esc(q)}</b>`:'')+list.map((x,i)=>`<label><input type="${type}" name="${name}" value="${esc(x)}" data-i="${i}">${esc(x)}</label>`).join('');
 let at=0;
 $('q-need').innerHTML=opt('checkbox','need',needs);$('q-money').innerHTML=opt('radio','money',SITE.budgets,'Rough budget');$('q-when').innerHTML=opt('radio','when',['As soon as possible','Within a month','1 to 3 months','No rush'],'When do you need it?');
 const got=n=>[...form.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),v=id=>$(id).value.trim();
+const open_=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
 // Questions follow what was ticked, and answers already given are kept
 const ask=()=>{const old={};form.querySelectorAll('#q-more select').forEach(s=>old[s.id]=s.value);
   $('q-more').innerHTML=[...form.querySelectorAll('[name=need]:checked')].map(x=>(MORE[x.dataset.i]||[]).map((m,k)=>`<label>${esc(m[0])}<select id="m-${x.dataset.i}-${k}" data-q="${esc(needs[x.dataset.i]+': '+m[0])}"><option value="">Choose</option>${m[1].map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`).join('')).join('');
   for(const k in old)if($(k))$(k).value=old[k]};
-const step=(n,focus)=>{at=n;sets.forEach((s,i)=>s.hidden=i!==n);[...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('back').hidden=!n;$('sent').textContent=n<3?`Question ${n+1} of 4`:SITE.formKey?'I only use these details to reply to you.':'Opens your email app with everything filled in.';
-  $('send').textContent=n<3?'Next':SITE.formKey?'Send request':'Write the email';if(n===1)ask();if(focus)sets[n].firstElementChild.focus({preventScroll:true})};
-const summary=()=>[got('need').join(', '),'',...[...form.querySelectorAll('#q-more select')].filter(s=>s.value).map(s=>s.dataset.q+' '+s.value),got('money')[0]&&'Budget: '+got('money')[0],got('when')[0]&&'Timing: '+got('when')[0],v('f-msg')&&'\n'+v('f-msg'),'',v('f-name'),v('f-biz'),v('f-mail'),v('f-tel')].filter((x,i,a)=>x||x===''&&a[i-1]!=='').join('\n');
+const goStep=(n,focus)=>{at=n;sets.forEach((s,i)=>s.hidden=i!==n);[...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('back').hidden=!n;$('sent').textContent=n<3?`Question ${n+1} of 4`:SITE.formKey?'I only use these details to reply to you.':'Opens with everything filled in, ready to send.';
+  $('send').textContent=n<3?'Next':SITE.formKey?'Send request':'Send by email';$('viaWa').hidden=n<3||!wa;if(n===1)ask();if(focus)sets[n].firstElementChild.focus({preventScroll:true})};
+const summary=()=>[got('need').join(', '),'',...[...form.querySelectorAll('#q-more select')].filter(s=>s.value).map(s=>s.dataset.q+' '+s.value),got('money')[0]&&'Budget: '+got('money')[0],got('when')[0]&&'Timing: '+got('when')[0],v('f-msg')&&'\n'+v('f-msg'),'',v('f-name'),v('f-biz'),v('f-mail'),v('f-tel')].filter(x=>x||x==='').join('\n').replace(/\n{3,}/g,'\n\n').trim();
 const finish=(h,p,sum)=>{sets.forEach(s=>s.hidden=true);$('move').hidden=true;const d=$('done');d.hidden=false;d.querySelector('h3').textContent=h;d.querySelector('p').textContent=p;$('sum').textContent=sum;$('copy').textContent='Copy the details';d.querySelector('h3').focus({preventScroll:true})};
 form.addEventListener('submit',async e=>{e.preventDefault();const say=t=>$('sent').textContent=t;
   if(at===0&&!got('need').length)return say('Pick at least one to carry on.');
-  if(at<3)return step(at+1,true);
+  if(at<3)return goStep(at+1,true);
   if(!v('f-name')){say('Please add your name.');return $('f-name').focus()}if(!$('f-mail').checkValidity()){say('Please add an email address I can reply to.');return $('f-mail').focus()}
   const sum=summary(),subject='Quote request: '+got('need').join(', ')+(v('f-biz')?' for '+v('f-biz'):'');
   if(!SITE.formKey){location.href='mailto:'+SITE.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(sum);return finish('Now press send in your email app.','If no email opened, copy these details and send them to '+SITE.email+'.',sum)}
@@ -427,11 +452,13 @@ form.addEventListener('submit',async e=>{e.preventDefault();const say=t=>$('sent
     if(!q.ok||!(await q.json()).success)throw 0;finish('Thank you, your request is on its way.','I will reply to '+v('f-mail')+'. This is what you sent:',sum)}
   catch{say('That did not send. Please try again, or email '+SITE.email+'.')}
   b.disabled=false;b.textContent='Send request'});
-$('back').onclick=()=>step(at-1,true);
-$('again').onclick=()=>{form.reset();$('done').hidden=true;$('move').hidden=false;step(0,true)};
+$('viaWa').onclick=()=>{if(!v('f-name')){$('sent').textContent='Please add your name.';return $('f-name').focus()}
+  const sum=summary();open_(wa+'?text='+encodeURIComponent('Hello Kushal, I would like a quote.\n\n'+sum));finish('Now press send in WhatsApp.','If WhatsApp did not open, copy these details and send them to '+SITE.whatsapp+'.',sum)};
+$('back').onclick=()=>goStep(at-1,true);
+$('again').onclick=()=>{form.reset();$('done').hidden=true;$('move').hidden=false;goStep(0,true)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('sum'));$('copy').textContent='Selected, now copy it'}};
-document.querySelectorAll('.ask').forEach(a=>a.addEventListener('click',()=>{if(!$('done').hidden)$('again').click();step(0);form.querySelector(`[name=need][data-i="${a.dataset.need}"]`).checked=true}));
-step(0);
+document.querySelectorAll('.ask').forEach(a=>a.addEventListener('click',()=>{if(!$('done').hidden)$('again').click();goStep(0);form.querySelector(`[name=need][data-i="${a.dataset.need}"]`).checked=true}));
+goStep(0);
 const menu=$('menu'),open=b=>menu.setAttribute('aria-expanded',b);
 menu.onclick=()=>open(menu.getAttribute('aria-expanded')!=='true');$('links').onclick=()=>open(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
@@ -441,7 +468,7 @@ const watch=(el,fn,o)=>{const io=new IntersectionObserver(e=>fn(e[e.length-1].is
 // ---- Scroll: progress line, current section in the menu, screenshots that stand up as they arrive ----
 const shots=[...document.querySelectorAll('.shot')],secs=['work','services','products','about'].map($);let queued=false;
 const st=$('state').firstElementChild;st.innerHTML='<span>'+st.textContent.split(' ').map(w=>`<span>${esc(w)}</span>`).join(' ')+'</span>';const lit=[...st.firstChild.children];
-const onScroll=()=>{queued=false;$('bar').classList.toggle('solid',scrollY>40);
+const onScroll=()=>{queued=false;$('bar').classList.toggle('solid',scrollY>40);$('wa').classList.toggle('up',scrollY>innerHeight*.6&&$('contact').getBoundingClientRect().top>innerHeight*.6);
   $('prog').style.transform=`scaleX(${clamp(scrollY/(document.documentElement.scrollHeight-innerHeight||1),0,1)})`;
   let cur='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s.id;if($('contact').getBoundingClientRect().top<innerHeight*.45)cur='';
   for(const a of document.querySelectorAll('.links a'))a.hash==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
@@ -563,6 +590,12 @@ const hit=b=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),22
   bar.innerHTML=jobs.map(j=>`<button>${j[0]}</button>`).join('');
   const run=i=>{k=i;[...bar.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));sheet.className='sheet';sheet.style.cssText=jobs[i][1];sheet.innerHTML=jobs[i][2];void sheet.offsetHeight;sheet.classList.add('go1');box.classList.add('busy');setTimeout(()=>box.classList.remove('busy'),1900)};
   [...bar.children].forEach((b,i)=>b.onclick=()=>run(i));run(0)}
+{ // social media: a week of posts
+  const posts=[['Mon','New menu','New menu<br>this week','#a8321f','#fff','Six new dishes, on the menu from today.'],['Wed','Meet the team','Meet<br>the team','#1f4a3a','#f4efdf','The people who look after you every day.'],['Fri','Weekend offer','Two for one<br>on Sunday','#e3b566','#0b1730','Book a table for Sunday and bring a friend.']];let k=0;
+  const el=demo('d-social',2800,()=>set((k+1)%3)),plan=el.querySelector('.plan'),art=()=>el.querySelector('.art');
+  plan.innerHTML=posts.map(p=>`<button>${p[1]}<span>${p[0]}, 5 pm</span></button>`).join('');
+  const set=i=>{k=i;const p=posts[i],o=art(),a=o.cloneNode();a.innerHTML=p[2];a.style.cssText=`background:${p[3]};color:${p[4]}`;o.replaceWith(a);el.querySelector('.post p').textContent=p[5];el.querySelector('.by span').textContent=p[0]+', 5 pm';[...plan.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+  [...plan.children].forEach((b,i)=>b.onclick=()=>set(i));set(0)}
 { // rota: tap a square to give someone a shift
   const who=['Asha','Ben','Mina'],days=['Mon','Tue','Wed','Thu','Fri'],on=new Set([0,1,7,8,14]),order=[3,10,6,4,9,1,3,12,6,10];let n=0;
   const el=demo('d-rota',1000,()=>{const b=cells[order[n++%order.length]];hit(b);b.onclick()}),ro=el.querySelector('.rota');

@@ -1,5 +1,6 @@
 {
   "email": "kandelkushal024@gmail.com",
+  "whatsapp": "07846 572900",
   "phone": "",
   "linkedin": "",
   "github": "",
@@ -19,28 +20,28 @@
       "name": "S&F Construction",
       "logo": "sf-construction.webp",
       "about": "Construction company in Scotland.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": ""
     },
     {
       "name": "Ramailo Yatra",
       "logo": "ramailo-yatra.webp",
       "about": "Vehicle rental across Nepal.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": "https://ramailoyatra.com"
     },
     {
       "name": "Banzai Educational Consultancy",
       "logo": "banzai.webp",
       "about": "Helps students in Nepal study in Japan.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": "https://www.banzaiedu.com.np"
     },
     {
       "name": "Nepal Japan Bridge",
       "logo": "nepal-japan-bridge.webp",
       "about": "Support for Nepalis living in Japan.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": "https://nepaljapanbridge.com"
     },
     {
@@ -65,14 +66,14 @@
       "logo": "mount-view.webp",
       "colour": "#2b2440",
       "about": "Indian and Nepalese restaurant.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": ""
     },
     {
       "name": "Bihunkot Sports",
       "logo": "bihunkot.webp",
       "about": "Sports and community development club in Nepal.",
-      "did": "",
+      "did": "Website, social media and custom software",
       "link": ""
     }
   ],
@@ -92,6 +93,10 @@
     {
       "name": "Custom software",
       "text": "Rotas, bookings, records and reports, built for the job you do on paper today."
+    },
+    {
+      "name": "Social media",
+      "text": "Posts planned, designed and published for you, so your pages stay active while you run the business."
     }
   ],
   "steps": [
