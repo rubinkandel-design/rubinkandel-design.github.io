@@ -285,6 +285,14 @@ dl div{grid-template-columns:minmax(0,1fr)}
 .pick input{appearance:none;flex:none;width:20px;height:20px;min-height:0;padding:0;margin:0;border:1.5px solid #8492b1;border-radius:3px;background:none;outline:0}
 .pick input[type=radio]{border-radius:50%}
 .pick input:checked{border-color:var(--gold);background:var(--gold);box-shadow:inset 0 0 0 4px #1b1c20}
+.money{display:grid;gap:6px}.money output{font:400 clamp(40px,4.6vw,58px)/1.1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums;transition:opacity .2s}
+.money.off output,.money.off [type=range],.money.off .ends{opacity:.35}
+#form [type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;min-height:0;padding:0;margin:0;border:0;background:none;cursor:pointer;touch-action:pan-y;--p:0%}
+#form [type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),#33415f var(--p))}
+#form [type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--p),#33415f var(--p))}
+#form [type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--ivory);border:3px solid var(--gold);box-shadow:0 6px 16px -4px #000}
+#form [type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--ivory);border:3px solid var(--gold)}
+.ends{display:flex;justify-content:space-between;color:var(--mist);font-size:15px;margin-bottom:10px}
 .move{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
 .move small{flex:1 1 220px}.move .back{border-color:transparent;padding:0 12px}
 #sum{white-space:pre-wrap;color:var(--mist);background:var(--navy2);border:1px solid var(--line);padding:16px;margin:16px 0 0;font:400 16px/1.55 Hanken,sans-serif;overflow-wrap:anywhere}
@@ -386,7 +394,9 @@ dl div{grid-template-columns:minmax(0,1fr)}
       <fieldset hidden><legend tabindex="-1">Tell me about the job.</legend><div id="q-more" style="display:contents"></div>
         <label class="full"><span>Anything else I should know? <i>Optional</i></span><textarea id="f-msg" name="message"></textarea></label></fieldset>
       <fieldset hidden><legend tabindex="-1">Budget and timing.</legend>
-        <div class="pick two" id="q-money" role="radiogroup" aria-label="Rough budget"></div><div class="pick two" id="q-when" role="radiogroup" aria-label="When do you need it?"></div></fieldset>
+        <div class="money full"><label for="f-money">Rough budget</label><output id="money" for="f-money"></output>
+          <input type="range" id="f-money" min="0" value="0"><div class="ends" aria-hidden="true"><span></span><span></span></div>
+          <div class="pick"><label><input type="checkbox" id="f-unsure">Not sure yet</label></div></div><div class="pick two" id="q-when" role="radiogroup" aria-label="When do you need it?"></div></fieldset>
       <fieldset hidden><legend tabindex="-1">Where should I send it?</legend>
         <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
         <label><span>Business <i>Optional</i></span><input id="f-biz" name="business" autocomplete="organization"></label>
@@ -430,16 +440,23 @@ const needs=[...SITE.services.map(s=>s.name),'Something else'],
     [['Which pages do you have now?',['None yet','Facebook','Instagram or TikTok','Several']],['How often should we post?',['Once a week','2 to 3 times a week','Every day','Not sure']]]],
   form=$('form'),sets=[...form.querySelectorAll('fieldset')],opt=(type,name,list,q)=>(q?`<b>${esc(q)}</b>`:'')+list.map((x,i)=>`<label><input type="${type}" name="${name}" value="${esc(x)}" data-i="${i}">${esc(x)}</label>`).join('');
 let at=0;
-$('q-need').innerHTML=opt('checkbox','need',needs);$('q-money').innerHTML=opt('radio','money',SITE.budgets,'Rough budget');$('q-when').innerHTML=opt('radio','when',['As soon as possible','Within a month','1 to 3 months','No rush'],'When do you need it?');
+$('q-need').innerHTML=opt('checkbox','need',needs);$('q-when').innerHTML=opt('radio','when',['As soon as possible','Within a month','1 to 3 months','No rush'],'When do you need it?');
 const got=n=>[...form.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),v=id=>$(id).value.trim();
 const open_=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()};
+// Budget slider: small steps at the low end, bigger ones higher up
+const lo=+SITE.budgetFrom||400,hi=Math.max(+SITE.budgetTo||10000,lo+50),scale=[],gbp=n=>'£'+n.toLocaleString('en-GB'),range=$('f-money');
+for(let n=lo;n<hi;n+=n<1000?50:n<3000?100:500)scale.push(n);scale.push(hi);range.max=scale.length-1;
+const budget=()=>$('f-unsure').checked?'Not sure yet':gbp(scale[range.value])+(+range.value===scale.length-1?' or more':'');
+const money=()=>{const off=$('f-unsure').checked,t=budget();$('money').textContent=t;range.setAttribute('aria-valuetext',t);range.style.setProperty('--p',range.value/range.max*100+'%');range.closest('.money').classList.toggle('off',off)};
+document.querySelector('.ends').innerHTML=`<span>${gbp(lo)}</span><span>${gbp(hi)} or more</span>`;
+range.oninput=()=>{$('f-unsure').checked=false;money()};$('f-unsure').onchange=money;money();
 // Questions follow what was ticked, and answers already given are kept
 const ask=()=>{const old={};form.querySelectorAll('#q-more select').forEach(s=>old[s.id]=s.value);
   $('q-more').innerHTML=[...form.querySelectorAll('[name=need]:checked')].map(x=>(MORE[x.dataset.i]||[]).map((m,k)=>`<label>${esc(m[0])}<select id="m-${x.dataset.i}-${k}" data-q="${esc(needs[x.dataset.i]+': '+m[0])}"><option value="">Choose</option>${m[1].map(o=>`<option>${esc(o)}</option>`).join('')}</select></label>`).join('')).join('');
   for(const k in old)if($(k))$(k).value=old[k]};
 const goStep=(n,focus)=>{at=n;sets.forEach((s,i)=>s.hidden=i!==n);[...$('bars').children].forEach((b,i)=>b.classList.toggle('on',i<=n));$('back').hidden=!n;$('sent').textContent=n<3?`Question ${n+1} of 4`:SITE.formKey?'I only use these details to reply to you.':'Opens with everything filled in, ready to send.';
   $('send').textContent=n<3?'Next':SITE.formKey?'Send request':'Send by email';$('viaWa').hidden=n<3||!wa;if(n===1)ask();if(focus)sets[n].firstElementChild.focus({preventScroll:true})};
-const summary=()=>[got('need').join(', '),'',...[...form.querySelectorAll('#q-more select')].filter(s=>s.value).map(s=>s.dataset.q+' '+s.value),got('money')[0]&&'Budget: '+got('money')[0],got('when')[0]&&'Timing: '+got('when')[0],v('f-msg')&&'\n'+v('f-msg'),'',v('f-name'),v('f-biz'),v('f-mail'),v('f-tel')].filter(x=>x||x==='').join('\n').replace(/\n{3,}/g,'\n\n').trim();
+const summary=()=>[got('need').join(', '),'',...[...form.querySelectorAll('#q-more select')].filter(s=>s.value).map(s=>s.dataset.q+' '+s.value),'Budget: '+budget(),got('when')[0]&&'Timing: '+got('when')[0],v('f-msg')&&'\n'+v('f-msg'),'',v('f-name'),v('f-biz'),v('f-mail'),v('f-tel')].filter(x=>x||x==='').join('\n').replace(/\n{3,}/g,'\n\n').trim();
 const finish=(h,p,sum)=>{sets.forEach(s=>s.hidden=true);$('move').hidden=true;const d=$('done');d.hidden=false;d.querySelector('h3').textContent=h;d.querySelector('p').textContent=p;$('sum').textContent=sum;$('copy').textContent='Copy the details';d.querySelector('h3').focus({preventScroll:true})};
 form.addEventListener('submit',async e=>{e.preventDefault();const say=t=>$('sent').textContent=t;
   if(at===0&&!got('need').length)return say('Pick at least one to carry on.');
@@ -455,7 +472,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();const say=t=>$('sent
 $('viaWa').onclick=()=>{if(!v('f-name')){$('sent').textContent='Please add your name.';return $('f-name').focus()}
   const sum=summary();open_(wa+'?text='+encodeURIComponent('Hello Kushal, I would like a quote.\n\n'+sum));finish('Now press send in WhatsApp.','If WhatsApp did not open, copy these details and send them to '+SITE.whatsapp+'.',sum)};
 $('back').onclick=()=>goStep(at-1,true);
-$('again').onclick=()=>{form.reset();$('done').hidden=true;$('move').hidden=false;goStep(0,true)};
+$('again').onclick=()=>{form.reset();money();$('done').hidden=true;$('move').hidden=false;goStep(0,true)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('sum'));$('copy').textContent='Selected, now copy it'}};
 document.querySelectorAll('.ask').forEach(a=>a.addEventListener('click',()=>{if(!$('done').hidden)$('again').click();goStep(0);form.querySelector(`[name=need][data-i="${a.dataset.need}"]`).checked=true}));
 goStep(0);

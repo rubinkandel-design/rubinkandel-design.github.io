@@ -117,13 +117,8 @@
       "I set everything up and show you how to use it."
     ]
   ],
-  "budgets": [
-    "Under £500",
-    "£500 to £1,500",
-    "£1,500 to £5,000",
-    "Over £5,000",
-    "Not sure yet"
-  ],
+  "budgetFrom": "400",
+  "budgetTo": "10000",
   "products": [
     {
       "id": "kitchen-ops",
