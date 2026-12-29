@@ -1,0 +1,170 @@
+{
+  "email": "kandelkushal024@gmail.com",
+  "phone": "",
+  "linkedin": "",
+  "github": "https://github.com/rubinkandel-design",
+  "formKey": "",
+  "title": "Software Developer",
+  "words": [
+    "Websites",
+    "POS systems",
+    "Menu design",
+    "Custom software"
+  ],
+  "intro": "I'm Kushal Kandel, based in Falkirk, Scotland. I design websites, POS systems and custom software for businesses in the UK, Nepal and Japan.",
+  "statement": "I take the messy, manual jobs in a business and turn them into software people find easy to use. You deal with me directly, from the first conversation to launch.",
+  "about": "I'm a software developer with a Computing Science degree from the University of Stirling, now building for restaurants, travel, education and construction businesses.",
+  "clients": [
+    {
+      "name": "S&F Construction",
+      "logo": "sf-construction.webp",
+      "about": "Construction company in Scotland.",
+      "did": "",
+      "link": ""
+    },
+    {
+      "name": "Ramailo Yatra",
+      "logo": "ramailo-yatra.webp",
+      "about": "Vehicle rental across Nepal.",
+      "did": "",
+      "link": "https://ramailoyatra.com"
+    },
+    {
+      "name": "Banzai Educational Consultancy",
+      "logo": "banzai.webp",
+      "about": "Helps students in Nepal study in Japan.",
+      "did": "",
+      "link": "https://www.banzaiedu.com.np"
+    },
+    {
+      "name": "Nepal Japan Bridge",
+      "logo": "nepal-japan-bridge.webp",
+      "about": "Support for Nepalis living in Japan.",
+      "did": "",
+      "link": "https://nepaljapanbridge.com"
+    },
+    {
+      "name": "Ganbatte Academy",
+      "logo": "ganbatte.webp",
+      "colour": "#c9362f",
+      "about": "Exam preparation for the Japanese Language Proficiency Test.",
+      "did": "Founder and technical lead",
+      "link": "#ganbatte",
+      "linkText": "See the product"
+    },
+    {
+      "name": "Saraswoti Foods",
+      "logo": "saraswoti-foods.webp",
+      "about": "Restaurant.",
+      "did": "Kitchen Ops app, in development",
+      "link": "#kitchen-ops",
+      "linkText": "See the app"
+    },
+    {
+      "name": "Mount View",
+      "logo": "mount-view.webp",
+      "colour": "#2b2440",
+      "about": "Indian and Nepalese restaurant.",
+      "did": "",
+      "link": ""
+    },
+    {
+      "name": "Bihunkot Sports",
+      "logo": "bihunkot.webp",
+      "about": "Sports and community development club in Nepal.",
+      "did": "",
+      "link": ""
+    }
+  ],
+  "services": [
+    {
+      "name": "Menu and website design",
+      "text": "Menus and websites that are clear on a phone, quick to load and easy to keep up to date."
+    },
+    {
+      "name": "POS systems",
+      "text": "Point of sale set up around the way your counter, floor and kitchen already work."
+    },
+    {
+      "name": "Printing solutions",
+      "text": "Printed menus, cards and signs that match your website and your brand."
+    },
+    {
+      "name": "Custom software",
+      "text": "Rotas, bookings, records and reports, built for the job you do on paper today."
+    }
+  ],
+  "products": [
+    {
+      "id": "kitchen-ops",
+      "name": "Kitchen Ops",
+      "status": "In development with Saraswoti Foods",
+      "shot": "kitchen-ops.webp",
+      "alt": "Kitchen Ops dashboard showing who is on shift, food safety checks and today's rota, with sample data",
+      "text": "One app that replaces a restaurant's paper rota, timesheets and food safety folder. Shown here with sample data.",
+      "points": [
+        "Staff rota with gaps flagged before the week starts",
+        "Clock-in and clock-out that feeds the timesheet",
+        "Food safety checks designed around CookSafe, the Food Standards Scotland system",
+        "End-of-day PDF report, ready to save or send on WhatsApp"
+      ]
+    },
+    {
+      "id": "ganbatte",
+      "name": "Ganbatte Academy",
+      "status": "Pre-launch beta",
+      "shot": "ganbatte.webp",
+      "alt": "Ganbatte Academy logo, a white torii gate with a graduation tassel on red",
+      "text": "An exam-prep platform for the Japanese Language Proficiency Test, levels N5 to N3, made for learners in Nepal. Built with AI-assisted development, then reviewed and tested by me.",
+      "points": [
+        "Timed mock tests with an explanation for every answer",
+        "An AI tutor that can be asked about any question",
+        "Progress dashboard and a study plan built around the exam date",
+        "Kana charts with audio and a quiz that tracks mastery"
+      ]
+    },
+    {
+      "id": "mounview",
+      "name": "Hotel booking website",
+      "status": "Demo with sample data",
+      "shot": "mounview.webp",
+      "alt": "Demo hotel website with a mountain scene and a booking bar",
+      "text": "A direct-booking site for a ten-room bed and breakfast, built to show what a small hotel can have without paying commission on every stay.",
+      "points": [
+        "Guests pick dates and a room, and taken rooms are blocked automatically",
+        "Staff see arrivals, departures and a 21-day room calendar",
+        "Places ready for card payments, Booking.com and Expedia, not connected yet"
+      ]
+    }
+  ],
+  "facts": [
+    [
+      "Based in",
+      "Falkirk, Scotland"
+    ],
+    [
+      "Degree",
+      "BSc (Hons) Computing Science, University of Stirling, 2026"
+    ],
+    [
+      "Research",
+      "Dissertation comparing how well AI-written and human-written stories hold together, using Python, WordNet and Sentence-BERT"
+    ],
+    [
+      "Languages",
+      "JavaScript, TypeScript, Python, Java, SQL, C"
+    ],
+    [
+      "Web",
+      "HTML, CSS, React, Node.js, REST APIs"
+    ],
+    [
+      "AI and data",
+      "LLM integration, NLP, pandas, scikit-learn"
+    ],
+    [
+      "Testing and tools",
+      "Playwright, Git, FFmpeg"
+    ]
+  ]
+}
