@@ -49,7 +49,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;color:var(--ivory);transition:ba
 header.solid,header:has([aria-expanded=true]){background:rgba(5,8,15,.95)}
 nav{max-width:1280px;margin:0 auto;padding:14px max(5vw,20px);display:flex;align-items:center;gap:8px}
 @media(min-width:1380px){nav{padding-inline:20px}}
-.name{font:400 24px/1.2 var(--serif);text-decoration:none;margin-right:auto;padding:10px 0;white-space:nowrap}
+.name{margin-right:auto;padding:5px 0;line-height:0}.name img{display:block}
 .links{display:flex;align-items:center;gap:4px}
 .links a{text-decoration:none;padding:11px 14px;border-radius:8px;font-weight:500;font-size:16px}
 .links a:hover{color:var(--gold)}
@@ -230,7 +230,7 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;font:400 17px
 textarea{min-height:132px;resize:vertical}
 form small{color:var(--mist);font-size:15px;align-self:center}
 footer{padding:64px max(5vw,20px) 44px;font-size:15px;color:var(--mist);text-align:center;border-top:1px solid var(--line)}
-footer strong{display:block;font:400 58px/1 var(--serif);color:var(--ivory);margin-bottom:26px}
+footer .mark{display:block;margin:0 auto 28px}
 footer nav{all:unset;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;margin-bottom:22px}
 footer a{color:var(--gold);padding:8px 0;text-underline-offset:6px}
 
@@ -310,7 +310,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
 <body>
 <header id="bar">
   <nav aria-label="Main">
-    <a class="name" href="#top">Kushal Kandel</a>
+    <a class="name" href="#top"><img src="assets/logo.svg" width="164" height="42" alt="Kandel Web &amp; Software"></a>
     <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h18M3 17h18"/></svg></button>
     <div class="links" id="links">
       <a href="#work">Work</a><a href="#services">Services</a><a href="#products">Products</a><a href="#about">About</a><a class="btn main" href="#contact">Get a quote</a>
@@ -409,7 +409,7 @@ dl div{grid-template-columns:minmax(0,1fr)}
   </div>
 </section>
 </main>
-<footer><strong aria-hidden="true">KK</strong><nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#products">Products</a><a href="#contact">Get a quote</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></nav>© <span id="yr">2027</span> Kushal Kandel. Software developer, Falkirk, Scotland.</footer>
+<footer><img class="mark" src="assets/logo-stacked.svg" width="132" height="134" alt="Kandel Web &amp; Software" loading="lazy"><nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#products">Products</a><a href="#contact">Get a quote</a><a href="privacy.html">Privacy</a><a href="#top">Back to top</a></nav>© <span id="yr">2027</span> Kushal Kandel. Software developer, Falkirk, Scotland.</footer>
 
 <script>
 /* Everything people read on this page comes from content.json. Change it at /admin.html, not here. */
